@@ -106,10 +106,12 @@ def main():
     if len(sys.argv) >= 3:
         src, dst = sys.argv[1], sys.argv[2]
     else:
-        name = os.listdir("/input")[0]
-        src = "/input/" + name
-        dst = "/output/" + name[:-3] + ".out"
-        os.makedirs("/output", exist_ok=True)
+        inp = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+        outp = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+        name = os.listdir(inp)[0]
+        src = inp + "/" + name
+        dst = outp + "/" + name[:-3] + ".out"
+        os.makedirs(outp, exist_ok=True)
     a = list(map(int, open(src, "rb").read().split()))
     T = a[0]
     i = 1
